@@ -1,0 +1,15 @@
+.footer{
+    padding: 60px 10px;
+    background-color: lightblue;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.footer a{
+    color: blueviolet;
+    text-decoration: none;
+
+}
+.footer a:hover{
+    color: blue;
+}

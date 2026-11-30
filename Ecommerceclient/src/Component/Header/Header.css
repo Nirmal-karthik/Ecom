@@ -1,0 +1,29 @@
+:root{
+    --primary-color:red;
+    --secondary-color:blue;
+    --tersary-color:green;
+}
+.menubar{
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 10px 60px;
+    background-color: bisque;
+
+}
+.menubar img{
+    width: 100px;
+    padding: 10px;
+}
+.menubar a{
+    text-decoration: none;
+    color: blueviolet;
+}
+.menubar .menus ul li{
+    display: inline-block;
+    list-style-type: none;
+    padding: 10px;
+}
+.menus li:hover{
+    background-color: lightblue;
+}
