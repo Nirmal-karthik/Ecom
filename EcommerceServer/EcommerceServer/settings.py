@@ -23,9 +23,36 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-=1px5m&^9h3x6xdmo6yxe+yc-slwsb-ph^(-gg)d3l!*cor#rs'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+import os
 
-ALLOWED_HOSTS = []
+
+DEBUG = False
+
+
+ALLOWED_HOSTS = [
+    'localhost',
+    '127.0.0.1',
+    '.onrender.com'
+]
+
+
+
+
+SECRET_KEY = os.environ.get(
+    'SECRET_KEY',
+    'local-development-secret-key'
+)
+
+
+DEBUG = os.environ.get('DEBUG', 'True').lower() == 'true'
+
+
+render_host = os.environ.get('RENDER_EXTERNAL_HOSTNAME')
+
+
+if render_host:
+    ALLOWED_HOSTS.append(render_host)
+
 
 
 # Application definition
@@ -85,16 +112,59 @@ WSGI_APPLICATION = 'EcommerceServer.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases
 
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.mysql',
-        'NAME': 'Ecommerce',
-        'HOST': 'localhost',
-        'USER':'root',
-        'PASSWORD': 'Nirmal@#0411',
-        'PORT': 3306 
+# DATABASES = {
+#     'default': {
+#         'ENGINE': 'django.db.backends.mysql',
+#         'NAME': 'Ecommerce',
+#         'HOST': 'localhost',
+#         'USER':'root',
+#         'PASSWORD': 'Nirmal@#0411',
+#         'PORT': 3306 
+#     }
+# }
+
+import os
+import dj_database_url
+from django.core.exceptions import ImproperlyConfigured
+
+
+DEBUG = os.environ.get("DEBUG", "False").lower() == "true"
+
+
+SECRET_KEY = os.environ.get("SECRET_KEY")
+
+
+if not SECRET_KEY:
+    raise ImproperlyConfigured("SECRET_KEY is not configured")
+
+
+DATABASE_URL = os.environ.get("DATABASE_URL")
+
+
+if DATABASE_URL:
+    # Live PostgreSQL - Render
+    DATABASES = {
+        "default": dj_database_url.config(
+            default=DATABASE_URL,
+            conn_max_age=600
+        )
     }
-}
+elif DEBUG:
+    # Local MySQL
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.mysql",
+            "NAME": "ecom",
+            "USER": "root",
+            "PASSWORD": os.environ.get("Root@123"),
+            "HOST": "localhost",
+            "PORT": "3306",
+        }
+    }
+else:
+    raise ImproperlyConfigured(
+        "DATABASE_URL is missing in production"
+    )
 
 
 # Password validation
